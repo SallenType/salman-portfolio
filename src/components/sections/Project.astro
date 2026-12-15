@@ -1,82 +1,42 @@
 ---
-import project1 from '../../assets/images/Project-1.png';
-import project2 from '../../assets/images/project-2.png';
+import avisenaImage from '../../assets/images/project-2.png';
+import kolektivaImage from '../../assets/images/project-3.png';
 ---
 
-<section id="projects" class="py-24 relative z-10 bg-[var(--color-bg-soft)]/20 border-t border-[var(--color-border)]/50">
-  <div class="container max-w-6xl">
-    
-    <div class="flex items-center gap-4 mb-16">
-      <h2 class="text-3xl md:text-4xl fw-bold flex items-center gap-3 tracking-tight">
-        <span class="text-lg md:text-xl font-mono text-[var(--color-primary)] opacity-80">02.</span>
-        System Outputs
-      </h2>
-      <div class="flex-1 h-[1px] bg-[var(--color-border)] ml-2 md:ml-6"></div>
-    </div>
+<section class="projects-section" id="projects" aria-labelledby="projects-title">
+	<div class="shell">
+		<div class="section-heading">
+			<h2 id="projects-title">Selected projects</h2>
+			<span class="pixel-divider" aria-hidden="true"></span>
+		</div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      
-      <div class="card group flex flex-col overflow-hidden p-0 hover:border-[var(--color-primary)] transition-all duration-500">
-        <div class="h-56 bg-[var(--color-border)]/30 overflow-hidden relative">
-          <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-card)] to-transparent z-10"></div>
-          
-          <div class="absolute top-4 right-4 z-20 px-3 py-1 bg-[var(--color-bg)]/80 backdrop-blur-md border border-[var(--color-border)] rounded-full text-[10px] font-mono text-muted">
-            AUG 2025
-          </div>
-          
-          <img 
-            src={project2.src} 
-            alt="Avisena Hospital HRIS" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100" 
-          />
-        </div>
-        
-        <div class="p-8 flex-1 flex flex-col">
-          <h3 class="text-2xl fw-bold text-[var(--color-text)] mb-3 group-hover:text-[var(--color-primary)] transition-colors tracking-tight">
-            Avisena Hospital HRIS
-          </h3>
-          <p class="text-muted text-md leading-relaxed mb-8 flex-1">
-            An integrated Human Resource Information System for Avisena General Hospital. Designed to streamline employee data management, automating attendance tracking, leave requests, and overtime calculations.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-auto">
-            <span class="px-3 py-1 bg-[var(--color-primary)]/5 text-[var(--color-primary)] border border-[var(--color-primary)]/20 rounded text-xs font-mono">React.js</span>
-            <span class="px-3 py-1 bg-[var(--color-primary)]/5 text-[var(--color-primary)] border border-[var(--color-primary)]/20 rounded text-xs font-mono">Express.js</span>
-            <span class="px-3 py-1 bg-[var(--color-primary)]/5 text-[var(--color-primary)] border border-[var(--color-primary)]/20 rounded text-xs font-mono">React Native</span>
-            <span class="px-3 py-1 bg-[var(--color-primary)]/5 text-[var(--color-primary)] border border-[var(--color-primary)]/20 rounded text-xs font-mono">PostgreSQL</span>
-          </div>
-        </div>
-      </div>
+		<article class="project project-avisena">
+			<div class="project-image project-image-avisena">
+				<img src={avisenaImage.src} alt="Avisena Hospital HRIS interface" loading="lazy" />
+			</div>
+			<div class="project-copy">
+				<p class="project-date">August 2025</p>
+				<h3>Avisena Hospital HRIS</h3>
+				<p class="project-description">An integrated Human Resource Information System for Avisena General Hospital. Designed to streamline employee data management, automating attendance tracking, leave requests, and overtime calculations.</p>
+				<ul class="tech-list" aria-label="Technology stack">
+					<li>React.js</li><li>Express.js</li><li>React Native</li><li>PostgreSQL</li>
+				</ul>
+			</div>
+		</article>
 
-      <div class="card group flex flex-col overflow-hidden p-0 hover:border-[var(--color-primary)] transition-all duration-500">
-        <div class="h-56 bg-[var(--color-border)]/30 overflow-hidden relative">
-          <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-card)] to-transparent z-10"></div>
-          
-          <div class="absolute top-4 right-4 z-20 px-3 py-1 bg-[var(--color-bg)]/80 backdrop-blur-md border border-[var(--color-border)] rounded-full text-[10px] font-mono text-muted">
-            FEB 2025
-          </div>
-          
-          <img 
-            src={project1.src} 
-            alt="SMKN 1 Cimahi E-Library" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100" 
-          />
-        </div>
-        
-        <div class="p-8 flex-1 flex flex-col">
-          <h3 class="text-2xl fw-bold text-[var(--color-text)] mb-3 group-hover:text-[var(--color-primary)] transition-colors tracking-tight">
-            SMKN 1 Cimahi E-Library
-          </h3>
-          <p class="text-muted text-md leading-relaxed mb-8 flex-1">
-            A digital library management system aimed at streamlining book circulation. It empowers school librarians to efficiently manage book inventories, memberships, and track borrowing/returning transaction histories.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-auto">
-            <span class="px-3 py-1 bg-[var(--color-primary)]/5 text-[var(--color-primary)] border border-[var(--color-primary)]/20 rounded text-xs font-mono">Laravel</span>
-            <span class="px-3 py-1 bg-[var(--color-primary)]/5 text-[var(--color-primary)] border border-[var(--color-primary)]/20 rounded text-xs font-mono">Bootstrap 5</span>
-            <span class="px-3 py-1 bg-[var(--color-primary)]/5 text-[var(--color-primary)] border border-[var(--color-primary)]/20 rounded text-xs font-mono">MySQL</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+		<article class="project project-kolektiva">
+			<div class="project-image project-image-kolektiva">
+				<img src={kolektivaImage.src} alt="Kolektiva project preview" loading="lazy" onerror="this.hidden = true" />
+			</div>
+			<div class="project-copy">
+				<p class="project-date">May 2026</p>
+				<h3>Kolektiva</h3>
+				<p class="project-description">A peer-to-peer item lending website that helps people borrow things nearby instead of buying new ones. Includes location-based search, user verification, real-time chat and negotiation, and item condition documentation.</p>
+				<p class="project-role">Frontend Developer <span>Team of 3</span></p>
+				<ul class="tech-list" aria-label="Technology stack">
+					<li>Next.js</li><li>Express.js</li><li>Socket.io</li><li>Tailwind CSS</li><li>PostgreSQL</li>
+				</ul>
+			</div>
+		</article>
+	</div>
 </section>

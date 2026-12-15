@@ -1,7 +1,7 @@
 ---
-import "../styles/global.css";
+import '../styles/global.css';
 import Navbar from '../components/common/Navbar.astro';
-import Footer from "../components/common/Footer.astro";
+import Footer from '../components/common/Footer.astro';
 ---
 
 <!doctype html>
@@ -9,87 +9,59 @@ import Footer from "../components/common/Footer.astro";
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#23241f" />
+		<meta name="description" content="Muhammad Salman Hanan Hakim — Full-Stack Developer building useful web applications." />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Salman Portfolio</title>
+		<title>Muhammad Salman Hanan Hakim — Full-Stack Developer</title>
 	</head>
-
-	<body class="min-h-screen flex flex-col">
-		<canvas id="bg" class="fixed inset-0 -z-10 w-full h-full"></canvas>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
 		<Navbar />
-		<main class="flex flex-col flex-1">
+		<main id="main-content">
 			<slot />
 		</main>
 		<Footer />
 	</body>
 </html>
 
-<script is:inline>
-  const canvas = document.getElementById("bg");
-  const ctx = canvas.getContext("2d");
+<script>
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (!reducedMotion && 'IntersectionObserver' in window) {
+		document.documentElement.classList.add('motion-ready');
+		const observer = new IntersectionObserver((entries, currentObserver) => {
+			for (const entry of entries) {
+				if (!entry.isIntersecting) continue;
+				entry.target.classList.add('is-visible');
+				currentObserver.unobserve(entry.target);
+			}
+		}, { threshold: 0.16, rootMargin: '0px 0px -40px 0px' });
 
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
+		document.querySelectorAll('.project, .skill-group').forEach((item) => observer.observe(item));
+		document.querySelectorAll('.project-image img').forEach((image) => {
+			image.addEventListener('animationend', () => image.classList.add('is-crisp'), { once: true });
+		});
 
-  window.addEventListener("resize", resize);
-  resize();
-
-  let particles = [];
-  const connectionDistance = 150; // Jarak maksimal garis tersambung
-
-  for (let i = 0; i < 50; i++) {
-    particles.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 2 + 1,
-      dx: (Math.random() - 0.5) * 0.5,
-      dy: (Math.random() - 0.5) * 0.5,
-    });
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    particles.forEach((p, index) => {
-      // Gambar Partikel
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(139, 92, 246, 0.5)"; // Warna ungu primary
-      ctx.fill();
-
-      // Gambar Garis Koneksi
-      for (let j = index; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dx = p.x - p2.x;
-        const dy = p.y - p2.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < connectionDistance) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          // Opacity garis bergantung pada jarak
-          const opacity = 1 - (distance / connectionDistance);
-          ctx.strokeStyle = `rgba(6, 182, 212, ${opacity * 0.5})`; 
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-
-      // Pergerakan
-      p.x += p.dx;
-      p.y += p.dy;
-
-      // Pantulan di batas layar
-      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-    });
-
-    requestAnimationFrame(animate);
-  }
-
-  animate();
+		const pixelArt = document.querySelector('.pixel-art');
+		const hero = document.querySelector('.hero');
+		if (pixelArt && hero && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+			hero.addEventListener('pointermove', (event) => {
+				const bounds = pixelArt.getBoundingClientRect();
+				const dx = event.clientX - (bounds.left + bounds.width / 2);
+				const dy = event.clientY - (bounds.top + bounds.height / 2);
+				const distance = Math.hypot(dx, dy);
+				const influence = Math.max(0, 1 - distance / 320);
+				pixelArt.style.setProperty('--pointer-x', `${dx * .035 * influence}px`);
+				pixelArt.style.setProperty('--pointer-y', `${dy * .035 * influence}px`);
+			});
+			hero.addEventListener('pointerleave', () => {
+				pixelArt.style.setProperty('--pointer-x', '0px');
+				pixelArt.style.setProperty('--pointer-y', '0px');
+			});
+		}
+	}
 </script>
